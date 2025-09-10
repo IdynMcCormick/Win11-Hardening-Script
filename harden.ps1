@@ -43,7 +43,8 @@ function UserAuditing {
     Write-Host "`n--- Starting: User Auditing ---`n"
 }
 
-do {
+# Menu System
+:menu do {
     Write-Host "`nSelect an option:`n"
     for ($i = 0; $i -lt $menuOptions.Count; $i++) {
         Write-Host "$($i + 1). $($menuOptions[$i])"
@@ -55,7 +56,7 @@ do {
         "1" { DocumentSystem }
         "2" { Enable-Updates }
         "3" { UserAuditing }
-        "4" { Write-Host "`nExiting..."; break }
+        "4" { Write-Host "`nExiting..."; break menu }
         default { Write-Host "`nInvalid selection. Please try again." }
     }
 } while ($true)
